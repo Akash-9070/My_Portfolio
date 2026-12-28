@@ -1,1188 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Akash-Portfolio</title>
-
-  <!--
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
-
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akash Jangid</title>
+<meta name="claude:search" content="Personal portfolio website of an AI engineer. Scrolling takes apart a real 3D jet engine, then moves through projects as animated scenes: language model training, a multi-agent question answering system, machine unlearning, drone landing by sound and a quantum physics thesis. Bold flat colour fields, very large type, and a robot lamp that lights up the contact details.">
+<meta name="description" content="AI engineer from IIT Ropar. I post-train language models and build things with moving parts.">
+<meta property="og:title" content="Akash Jangid">
+<meta property="og:description" content="AI engineer from IIT Ropar. I post-train language models and build things with moving parts.">
+<meta property="og:image" content="https://akash-9070.github.io/My_Portfolio/assets/img/share.jpg">
+<meta name="theme-color" content="#FFC72C">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
-
 <body>
-
-  <!--
-    - #MAIN
-  -->
-
-  <main>
-
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/my-avatar.png" alt="Richard hanrick" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Richard hanrick"> Akash Jangid </h1>
-
-          <p class="title"> AI / ML Engineer </p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:akashjangid2420@gmail.com" class="contact-link">akashjangid2420@gmail.com</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+91 8306919070" class="contact-link">+91 8306919070</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="1982-06-23">Sept 06-2003</time>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>IIT Ropar</address>
-            </div>
-
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-facebook"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-twitter"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-
-        </ul>
-
-      </div>
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Blog</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
-        </ul>
-
-      </nav>
-
-
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-          I'm an AI/ML Engineer with a passion for transforming complex problems into innovative and efficient solutions.
-          My expertise spans across machine learning, deep learning, and artificial intelligence, 
-          where I have successfully executed numerous projects and deployed cutting-edge models.
-          </p>
-
-          <p>
-          My role involves not only building robust and scalable AI systems but also ensuring they are practical and impactful.
-          I infuse my work with a blend of technical excellence and creativity, 
-          striving to deliver solutions that are both powerful and intuitive.
-          My objective is to convey your vision and goals through state-of-the-art AI technologies,
-          making sure they are effective and seamlessly integrated into your operations.
-          Over the years, I have collaborated with various esteemed organizations, developing AI-driven solutions that push the boundaries of innovation.
-          </p>
-
-
-        </section>
-
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-
-          <h3 class="h3 service-title">What i'm doing</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg
-                " alt="design icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Custom ML Solutions</h4>
-                <p class="service-item-text">
-                  Developing tailored machine learning models to address specific business needs.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Deep Learning Model Development</h4>
-
-                <p class="service-item-text">
-                  Creating deep learning models for image and video recognition,
-                  natural language processing, and other complex tasks.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Data Analysis and Visualization</h4>
-
-                <p class="service-item-text">
-                  Conducting comprehensive data analysis to uncover insights and patterns.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="camera icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Computer Vision Applications</h4>
-
-                <p class="service-item-text">
-                  Building computer vision systems for object detection, image classification, and video analysis.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials
-        -->
-
-        <section class="testimonials">
-
-          <h3 class="h3 testimonials-title">Testimonials</h3>
-
-          <ul class="testimonials-list has-scrollbar">
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-1.png" alt="Dr.Shashi Shekhar Jha" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Dr.Shashi Shekhar Jha</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Akash delivered exceptional results while working on our automated drone landing system project. 
-                    His expertise with acoustic sensors and proficiency in simulations using Unreal Engine and AirSim were impressive. 
-                    Akash's dedication and technical skills greatly contributed to the project's success. 
-                    I highly recommend him for his outstanding work.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-1.png" alt="Dr. Sudeepta Mishra" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Dr. Sudeepta Mishra</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Akash played a crucial role in our project on device recognition. 
-                    His work in generating signals using chirp spread spectrum and adding attenuations and artificial noises was exemplary. 
-                    His technical skills and dedication significantly enhanced our simulations. 
-                    I highly recommend Akash for his exceptional contributions and expertise.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-4.png" alt="Dr. Srikant S. Padhee" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Dr. Srikant S. Padhee</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Akash's work on creating a 3D model of the KJ66 jet turbine engine and testing simulations was outstanding. 
-                    His technical expertise and attention to detail greatly contributed to the success of the project. 
-                    I highly recommend Akash for his exceptional skills and dedication.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-4.png" alt="Muhammad Suhaib Kanroo" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Muhammad Suhaib Kanroo</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Akash was pivotal in our project to develop and deploy an injured animal detector. 
-                    His work on creating deep learning models for an alert-generating system for injured animals caught on camera was exemplary. 
-                    His technical skills and dedication were key to the project's success. 
-                    I highly recommend Akash for his exceptional contributions and expertise.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-
-              <time datetime="2021-06-14">2024</time>
-
-              <div data-modal-text>
-                <p>
-                  Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                </p>
-              </div>
-
-            </div>
-
-          </section>
-
-        </div>
-
-
-        <!--
-          - clients
-        -->
-<!--
-        <section class="clients">
-
-          <h3 class="h3 clients-title">Clients</h3>
-
-          <ul class="clients-list has-scrollbar">
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-1-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-2-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-3-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-4-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-5-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-6-color.png" alt="client logo">
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-      -->
-      </article>
-
-
-    
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Indian Institute of Technology Ropar</h4>
-
-              <span>2022-2026</span>
-
-              <p class="timeline-text">
-                Bachelor of Technology (B.Tech) in Engineering Physics in
-                Indian Institute of Technology (IIT) Ropar
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">FIITJEE</h4>
-
-              <span>2020-2021</span>
-
-              <p class="timeline-text">
-                Pre-university Education
-                Prepaired for JEE from FIITJEE
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Maharshi Dayanand Public School</h4>
-
-              <span>2019 - 2020</span>
-
-              <p class="timeline-text">
-              Done my schooling from  Maharshi Dayanand Public School , Jaipur  
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Research Intership</h4>
-
-              <span>June 2024</span>
-
-              <p class="timeline-text">
-                During my research internship under Dr. Shashi Shekhar Jha, 
-                I focused on developing an Automated Drone Landing System. 
-                My work involved integrating various sensors and deep learning models to achieve the highest accuracy in drone landing. 
-                This experience allowed me to delve into advanced techniques in sensor fusion and machine learning, 
-                aiming to enhance precision and reliability in autonomous drone operations.
-
-
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Aeromodelling Club Representative</h4>
-
-              <span>2023-2024</span>
-
-              <p class="timeline-text">
-                As the Aeromodelling Club representative at IIT Ropar, I organized workshops, competitions, 
-                and training sessions to promote aviation enthusiasm. I led the club to success  
-                showcasing innovative aircraft designs such as VTOL and self-programmed drones. Additionally, 
-                I guided projects in computational fluid dynamics
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">3D Modeler</h4>
-
-              <span>2022</span>
-
-              <p class="timeline-text">
-                As a 3D modeler, I specialize in designing intricate projects like the KJ66 jet turbine engine and Automated Drone lamding System Structure. 
-                With a passion for realism, I meticulously craft digital models that accurately represent complex mechanical systems. 
-
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">My skills</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Computer Vision Applications</h5>
-                <data value="80">80%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 80%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Data Analysis and Visualization</h5>
-                <data value="70">70%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Deep Learning Model Development</h5>
-                <data value="90">90%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">AI Strategy and Consulting</h5>
-                <data value="60">60%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 60%;"></div>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="portfolio">
-
-        <header>
-          <h2 class="h2 article-title">Portfolio</h2>
-        </header>
-
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>3D design</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Data Science</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Drone Development</button>
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>3D design</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Data Science</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Drone development</button>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <ul class="project-list">
-
-            <li class="project-item  active" data-filter-item data-category="Drone development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                    </div>
-                  <img src="./assets/images/project-1.jpg" alt="Military Drone" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Military Drone</h3>
-
-                <p class="project-category">Drone development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Drone development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-2.jpg" alt="Teensy Microcontroller Drone" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Teensy Microcontroller Drone</h3>
-
-                <p class="project-category">Drone development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="3D design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-3.jpg" alt="Breaking System Part" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Breaking System Part</h3>
-
-                <p class="project-category">3D design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Data Science">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-4.jpg" alt="Stock Price Pridiction" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Stock Price Pridiction</h3>
-
-                <p class="project-category">Data Science</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="3D design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-5.png" alt="JetSim." loading="lazy">
-                </figure>
-
-                <h3 class="project-title">JetSim</h3>
-
-                <p class="project-category">3D design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="3D design">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-6.png" alt="Drone PC Carrying System" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Drone PC Carrying System</h3>
-
-                <p class="project-category">3D design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Drone development">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-7.png" alt="Automated Landing Solution" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Automated Landing Solution</h3>
-
-                <p class="project-category">Drone development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="Data Science">
-              <a href="#">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-8.jpg" alt="Financial crisis (2008)" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Financial crisis (2008)</h3>
-
-                <p class="project-category">Data Science</p>
-
-              </a>
-            </li>
-
-            
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #BLOG
-      -->
-
-      <article class="blog" data-page="blog">
-
-        <header>
-          <h2 class="h2 article-title">Blog</h2>
-        </header>
-
-        <section class="blog-posts">
-
-          <ul class="blog-posts-list">
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-1.jpg" alt="Pose Estimation (DensePose)" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">DeepLearning</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 24, 2024</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Pose Estimation (Wifi) </h3>
-
-                  <p class="blog-text">
-                    Full body tracking with WiFi signals by utilizing deep learning architectures.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-2.png" alt="Dense Pose (Pose Estimation)" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">DeepLearning</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Mar 14, 2024</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Dense Pose (Pose Estimation)</h3>
- 
-                  <p class="blog-text">
-                    Dense human pose estimation aims at mapping all human pixels of an RGB image to the 3D surface of the human body
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-3.jpg" alt="" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Bio Computing</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Apr 3, 2024</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Bioprocessor</h3>
-
-                  <p class="blog-text">
-                    Bioprocessor  - AI growth will be enhanced with no energy restrictions
-
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-4.jpg" alt="AI Decoding Dreams" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Brain Pattern Recognition</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">May 08, 2024</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">AI Decoding Dreams</h3>
-
-                  <p class="blog-text">
-                    Recent advances in neuroscience have allowed us to visualize the dance of neurons as dreams unfold. Devices like fMRI scan our brains in real-time
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-5.jpg" alt="An Electric New Era for Atlas" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Robotics</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">June 21, 2024</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">An Electric New Era for Atlas</h3>
-
-                  <p class="blog-text">
-                    The next generation of the Atlas program builds on decades of research and furthers our commitment to delivering the most capable, 
-                    useful mobile robots solving the toughest challenges in industry today
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-6.jpg" alt="Design digest #79" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Drones</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">July 19, 2024</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">The Black Hornet</h3>
-
-                  <p class="blog-text">
-                    The Black Hornet Nano is a military micro unmanned aerial vehicle (UAV) developed by Prox Dynamics AS of Norway,the smallest most efficient drone 
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3421.0668400420914!2d76.4707247093352!3d30.968616874364855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3905542fe45e58f7%3A0x5d16c2617cfdbdb8!2sIndian%20Institute%20Of%20Technology%E2%80%93Ropar%20(IIT%E2%80%93Ropar)!5e0!3m2!1sen!2ssg!4v1720119545090!5m2!1sen!2ssg"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="#" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
-
-      </article>
-
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="bar" data-tone="ink">
+  <a href="#top" class="bar-name">Akash Jangid</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- 1. Jet engine ------------------------------------------------------- -->
+<section class="scene engine" id="engine" data-tone="ink">
+  <div class="stage">
+    <h1 class="giant" aria-label="Akash Jangid"><span aria-hidden="true">Akash</span><span aria-hidden="true">Jangid</span></h1>
+    <canvas aria-label="A 3D model of a KJ66 micro jet engine that comes apart as you scroll" role="img"></canvas>
+    <div class="engine-intro">
+      <p class="lead">I’m an AI engineer from IIT Ropar. I post-train language models, and I like building things with moving parts.</p>
+      <p>This is a KJ66 jet engine from my CAD files. Scroll to take it apart.</p>
     </div>
+    <div class="stops">
+      <article><h2>Intake and compressor</h2><p>An aluminium wheel pulls air in through the bell and squeezes it.</p></article>
+      <article><h2>Combustion chamber</h2><p>Fuel burns inside two perforated liners. The holes decide how much air gets in, and where.</p></article>
+      <article><h2>Turbine</h2><p>Hot gas spins this Inconel wheel, which turns the compressor through a steel shaft.</p></article>
+      <article><h2>Exhaust</h2><p>Gas leaves around the cone and pushes the engine forward. The whole thing is 24 cm long.</p></article>
+    </div>
+  </div>
+</section>
 
-  </main>
+<!-- 2. Intro ------------------------------------------------------------ -->
+<section class="field intro" id="work" data-tone="ink">
+  <p class="statement">Most of my work is on the other kind of engine. I take a small open model and train it until it does one job well, then I put it into production.</p>
+  <div class="intro-side">
+    <p>I was most recently an Associate AI Researcher at MySellerCentral. Before that I studied Engineering Physics at IIT Ropar, researched machine unlearning in Dubai, and built drones with the aeromodelling club.</p>
+    <p>I’m looking for my next role in AI engineering or research.</p>
+  </div>
+</section>
 
+<!-- 3. Extraction challenge --------------------------------------------- -->
+<section class="scene challenge" id="challenge" data-tone="ink">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="steps">
+      <article>
+        <h2>One day to teach a small model to read</h2>
+        <p>Interfaze’s System One Extraction Challenge, Bengaluru, December 2026. Fine-tune a model of 9 billion parameters or fewer to read long, messy documents and return exact values as JSON.</p>
+      </article>
+      <article>
+        <h2>Then my training data was ruled out</h2>
+        <p>I had trained on the one dataset nobody was allowed to use. I found out during the event, so I threw that model away.</p>
+      </article>
+      <article>
+        <h2>So I made 8,000 documents</h2>
+        <p>I built a generator that wrote each document along with its exact answers. Every mark here is one of them. Gemini wrote more, and I kept those only when two separate labellings agreed.</p>
+      </article>
+      <article>
+        <h2>66.59 became 73.48</h2>
+        <p>That is the hidden test score, before and after fine-tuning Qwen3-8B on one GPU. I tested ten ideas along the way. Two clearly worked.</p>
+        <p><a href="https://huggingface.co/akash-9070/system1-v4-final">See the model on Hugging Face</a></p>
+      </article>
+    </div>
+  </div>
+</section>
 
+<!-- 4. Listing model ---------------------------------------------------- -->
+<section class="field weights" id="listing" data-tone="paper">
+  <div class="split">
+    <h2>A model that writes product listings, at a third of the size</h2>
+    <div>
+      <p>At MySellerCentral I fine-tuned Llama 3.1 8B with QLoRA to write Amazon listings as clean, structured JSON.</p>
+      <p>Then I compressed it. Each weight gets rounded to one of 16 levels, which is what the bars are doing. The smaller model runs on vLLM, on cloud GPUs that switch off when nobody needs them.</p>
+      <p>I built agents on top that write, check and fix listings. Using our own model lowered what we spent on AI tokens.</p>
+      <p><a href="https://huggingface.co/akash-9070/llama31-8b-product-copywriter-awq">See the compressed model</a></p>
+    </div>
+  </div>
+  <canvas aria-label="Bars of many different heights snapping to 16 fixed levels" role="img"></canvas>
+  <p class="size"><span class="size-n">5.7 GB</span><span class="size-l">Model size on disk, down from 16.1 GB</span></p>
+</section>
 
+<!-- 5. Agents ----------------------------------------------------------- -->
+<section class="scene agents" id="agents" data-tone="ink">
+  <div class="stage">
+    <div class="agents-copy">
+      <article>
+        <h2>One question, a team of agents</h2>
+        <p>Annual reports are hard for AI to search, because the numbers that matter sit in tables. My team built a system that finds them and does the maths.</p>
+      </article>
+      <article>
+        <h2>It plans before it answers</h2>
+        <p>A supervisor splits the question into smaller tasks and hands them out. If one fails, it plans again. Every table is stored with a description and the questions it can answer, so search can find it.</p>
+      </article>
+      <article>
+        <h2>When it isn’t sure, it asks</h2>
+        <p>Share of FinanceBench questions answered correctly:</p>
+        <ul class="bars">
+          <li style="--v:19"><b>19%</b><span>GPT-4 Turbo with a shared vector store</span></li>
+          <li style="--v:42"><b>42%</b><span>Our agents, alone</span></li>
+          <li style="--v:56"><b>56%</b><span>Our agents, with a one-line hint from a person</span></li>
+        </ul>
+        <p><a href="https://github.com/Akash-9070/AURA---Full-Stack-Solution">See the code</a></p>
+      </article>
+    </div>
+    <svg role="img" aria-label="A question passes to a supervisor, which sends tasks to finance, maths and research agents, then returns an answer"></svg>
+  </div>
+</section>
 
+<!-- 6. Unlearning ------------------------------------------------------- -->
+<section class="field forget" id="unlearning" data-tone="paper">
+  <canvas aria-label="Ten clusters of dots. One cluster is picked out and disappears while the others stay in place" role="img"></canvas>
+  <div class="forget-copy">
+    <h2>Teaching a model to forget</h2>
+    <p>If someone asks for their data back, you can delete the file. The model that learned from it still remembers.</p>
+    <p>In Dubai in 2025, I spent two months researching how to remove one class from a trained network without training it again. I implemented three influence methods, LESS, TracIn and TRAK, which trace what a model knows back to the examples that taught it.</p>
+    <p>I ran the experiments on an NVIDIA A100, under Dr. Shivang Agarwal.</p>
+  </div>
+</section>
 
+<!-- 7. Drone ------------------------------------------------------------ -->
+<section class="scene drone" id="drone" data-tone="ink">
+  <div class="stage">
+    <canvas aria-label="A drone chirps as it comes down through fog onto a pad with four microphones" role="img"></canvas>
+    <div class="steps">
+      <article>
+        <h2>Landing a drone by ear</h2>
+        <p>GPS can be metres off, and that’s no good for a landing pad one metre wide. In 2023 I worked on another way down, with Dr. Shashi Shekhar Jha at IIT Ropar.</p>
+      </article>
+      <article>
+        <h2>It works when you can’t see</h2>
+        <p>The drone chirps. Microphones on the pad hear each chirp at slightly different times, and those gaps say where the drone is. I simulated the signals, including how they fade and get buried in noise.</p>
+      </article>
+      <article>
+        <h2>Centred when the gaps close</h2>
+        <p>Once all four microphones hear the chirp together, the drone is right above the middle.</p>
+        <p><a href="https://github.com/Akash-9070/EchoLand">See the simulation code</a></p>
+      </article>
+    </div>
+    <figure class="traces">
+      <canvas aria-hidden="true"></canvas>
+      <figcaption>What each microphone hears</figcaption>
+    </figure>
+  </div>
+</section>
 
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
+<!-- 8. Thesis ----------------------------------------------------------- -->
+<section class="field stripes" id="thesis" data-tone="ink">
+  <div class="split">
+    <h2>Atoms that line up in stripes</h2>
+    <div>
+      <p>Cool a gas of atoms far enough and it starts to act like one wave. Couple each atom’s spin to its motion and that wave breaks into stripes.</p>
+      <p>For my B.Tech project I moved a Fortran solver for this into Python. Both versions tracked the same path to the answer over 1.1 million steps, and never differed by more than 0.00000000001.</p>
+      <p><a href="https://github.com/Akash-9070/BTP">See the solver</a></p>
+    </div>
+  </div>
+  <canvas aria-label="A cloud of dots settling into stripes, above a curve of the same density" role="img"></canvas>
+  <p class="note">Drawn from the solver’s own output. Dark line: Fortran. Red line: Python, on top of it.</p>
+</section>
 
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<!-- 9. More builds ------------------------------------------------------ -->
+<section class="field more" id="more" data-tone="ink">
+  <h2>More things I’ve built</h2>
+  <ul class="list" id="list"></ul>
+</section>
 
+<!-- 10. Experience ------------------------------------------------------ -->
+<section class="field experience" id="experience" data-tone="ink">
+  <h2>Experience</h2>
+  <div class="exp">
+    <ol>
+      <li><b>Associate AI Researcher</b><span>MySellerCentral</span><time>June to October 2026</time></li>
+      <li><b>AI Research Intern</b><span>Machine unlearning, Dubai. Fully sponsored</span><time>May to July 2025</time></li>
+      <li><b>Aeromodelling Club Representative</b><span>IIT Ropar. Ran workshops and built VTOL and self-programmed drones</span><time>2023 to 2024</time></li>
+      <li><b>Research Intern</b><span>Autonomous drones, IIT Ropar</span><time>May to July 2023</time></li>
+      <li><b>B.Tech, Engineering Physics</b><span>IIT Ropar</span><time>2022 to 2026</time></li>
+    </ol>
+    <figure class="photos" id="photos">
+      <div><img src="assets/img/blackboard.jpg" alt="Akash at a blackboard, explaining a large chalk drawing of a jet engine" loading="lazy"></div>
+      <div><img src="assets/img/talk.jpg" alt="Akash speaking at a lectern on stage at IIT Ropar" loading="lazy"></div>
+      <div><img src="assets/img/launch.jpg" alt="A club member runs across a field to launch a model aeroplane by hand" loading="lazy"></div>
+      <div><img src="assets/img/club.jpg" alt="Four club members holding up a drone they built" loading="lazy"></div>
+      <div><img src="assets/img/drone.jpg" alt="A folding quadcopter on a workbench" loading="lazy"></div>
+      <figcaption>Stage photo by Arturo, IIT Ropar</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 11. Lamp and contact ------------------------------------------------ -->
+<section class="scene lamp" id="contact" data-tone="paper">
+  <div class="stage">
+    <div class="lamp-text">
+      <h2>Say hello</h2>
+      <p class="mail"><a href="mailto:akashjangid2420@gmail.com">akashjangid2420<wbr>@gmail.com</a></p>
+      <p class="links"><a href="https://github.com/Akash-9070">GitHub</a><a href="https://www.linkedin.com/in/akash-jangid-617134279/">LinkedIn</a><a href="https://huggingface.co/akash-9070">Hugging Face</a></p>
+      <p class="about">The lamp is what I’m designing next: four joints, a camera, a microphone, and a projector where the bulb would be. It will watch my desk and talk back. For now it only follows you around this page.</p>
+    </div>
+    <div class="lit" aria-hidden="true"></div>
+    <canvas aria-label="A robot desk lamp with four joints that points its light where you point" role="img"></canvas>
+  </div>
+</section>
+</main>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/photos.js"></script>
+<script src="assets/js/challenge.js"></script>
+<script src="assets/js/weights.js"></script>
+<script src="assets/js/agents.js"></script>
+<script src="assets/js/forget.js"></script>
+<script src="assets/data/stripes.js"></script>
+<script src="assets/js/stripes.js"></script>
+<script src="assets/js/more.js"></script>
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/js/studio.js"></script>
+<script src="assets/data/engine.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/drone.js"></script>
+<script src="assets/js/lamp.js"></script>
 </body>
-
 </html>

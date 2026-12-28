@@ -1,54 +1,35 @@
-# Akash's Portfolio Website
+# Akash Jangid, portfolio
 
-Welcome to my portfolio website! This site showcases my work, including AI/ML projects, research, and professional experiences.
+![The opening screen: a KJ66 jet engine on yellow](assets/img/share.jpg)
 
-<div align="center">
-    <img src="assets/images/readme_3.png" alt="First_page" width="30%">
-    <img src="assets/images/readme_2.png" alt="blog" width="30%">
-    <img src="assets/images/readme_1.png" alt="projects" width="30%">
-</div>
+A scroll-driven portfolio. It opens with a real KJ66 jet engine model that comes apart, then shows each project as its own animated scene.
 
-## Overview
+## Run it
 
-This website highlights:
+No build step. On Windows, double-click `start.bat`. On any computer:
 
-- **AI/ML Projects**: Descriptions of projects involving deep learning, computer vision, and other AI technologies.
-- **Research**: Details on my research in Speech Diarization and Deepfake Detection.
-- **Professional Experience**: Information about my roles at Xyromatics Automation Solution and other positions.
+```bash
+python serve.py
+```
 
-## Features
+It opens at http://localhost:8000. To try it on a phone on the same Wi-Fi, use `start-for-phone.bat` or `python serve.py --phone`.
 
-- **Home Page**: An introduction and overview of my portfolio.
-- **Resume Page**: Information about my Education and experience.
-- **Blog Page**: Details on AI/ML updates.
-- **Contact Page**: Information on how to get in touch with me.
+## Change it
 
+| To change | Edit |
+|---|---|
+| Any text or link | `index.html` |
+| The "More things I've built" list | `assets/js/more.js` |
+| Colours, type, spacing | `assets/css/site.css` (colours are at the top) |
+| Photos | `assets/img/` |
+| One scene | the file with its name in `assets/js/` |
 
+## Where the data comes from
 
-## Setup
+- **Jet engine:** `assembly of kj66 engine .step` in [Turbo3D](https://github.com/Akash-9070/Turbo3D), converted to `assets/data/engine.js`
+- **Stripes:** `solution_file_im.dat` in [BTP](https://github.com/Akash-9070/BTP), saved to `assets/data/stripes.js`
+- **Drone delays:** worked out live from the distances in the scene
 
-To run this website locally, follow these steps:
+Visitors who ask their device for less motion get a still version of every scene.
 
-1. **Clone the repository:**
-
-    ```bash
-    git clone https://github.com/Akash-9070/My_Portfolio.git
-    ```
-
-
-## Contributing
-
-Feel free to contribute by submitting issues, pull requests, or suggestions. Your contributions are appreciated!
-
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
-## Contact
-
-For questions or inquiries, you can reach me at:
-
-- **Email**: akashjangid2420@gmail.com
-- **LinkedIn**: [Your LinkedIn Profile](https://www.linkedin.com/in/akash-jangid-617134279/)
-
-Thank you for visiting my portfolio website!
+Uses [three.js](https://threejs.org) (MIT) and [Archivo](https://github.com/Omnibus-Type/Archivo) (OFL).
