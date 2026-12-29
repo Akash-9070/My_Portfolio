@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#FFC72C">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <script>if (location.hash === '#quick') document.documentElement.classList.add('quick');</script>
 </head>
 <body>
@@ -104,13 +104,18 @@
     <h2>A model that writes product listings, at a third of the size</h2>
     <div>
       <p>At MySellerCentral I fine-tuned Llama 3.1 8B with QLoRA to write Amazon listings as clean, structured JSON.</p>
-      <p>Then I compressed it. Each weight gets rounded to one of 16 levels, which is what the bars are doing. The smaller model runs on vLLM, on cloud GPUs that switch off when nobody needs them.</p>
+      <p>Then I compressed it. Each weight gets rounded to one of 16 levels, which is what happens to the bars below. The smaller model runs on vLLM, on cloud GPUs that switch off when nobody needs them.</p>
       <p>I built agents on top that write, check and fix listings. Using our own model lowered what we spent on AI tokens.</p>
       <p><a href="https://huggingface.co/akash-9070/llama31-8b-product-copywriter-awq">See the compressed model</a></p>
     </div>
   </div>
-  <canvas aria-label="Bars of many different heights snapping to 16 fixed levels" role="img"></canvas>
-  <p class="size"><span class="size-n">5.7 GB</span><span class="size-l">Model size on disk, down from 16.1 GB</span></p>
+</section>
+<section class="scene crush" id="crush" data-tone="paper">
+  <div class="stage">
+    <canvas aria-label="The words 16.1 GB grow heavy, drop, and crush a wall of bars to a third of its height. The bars snap to 16 fixed levels" role="img"></canvas>
+    <p class="was">16.1 GB before</p>
+    <p class="size"><span class="size-l">Model size on disk</span><span class="size-n">5.7 GB</span></p>
+  </div>
 </section>
 
 <!-- 5. Agents ----------------------------------------------------------- -->
@@ -142,19 +147,20 @@
 
 <!-- 6. Unlearning ------------------------------------------------------- -->
 <section class="field forget" id="unlearning" data-tone="paper">
-  <canvas aria-label="Ten clusters of dots. One cluster is picked out and disappears while the others stay in place" role="img"></canvas>
+  <canvas aria-label="The digits 0 to 9 made of dots. The 7 is picked out and turns to dust while the others stay in place" role="img"></canvas>
   <div class="forget-copy">
     <h2>Teaching a model to forget</h2>
     <p>If someone asks for their data back, you can delete the file. The model that learned from it still remembers.</p>
     <p>In Dubai in 2025, I spent two months researching how to remove one class from a trained network without training it again. I implemented three influence methods, LESS, TracIn and TRAK, which trace what a model knows back to the examples that taught it.</p>
     <p>I ran the experiments on an NVIDIA A100, under Dr. Shivang Agarwal.</p>
+    <p>The digits are only an illustration. <span class="try"><span class="by-point">Click</span><span class="by-tap">Tap</span> any of them to make it forgotten too.</span></p>
   </div>
 </section>
 
 <!-- 7. Drone ------------------------------------------------------------ -->
 <section class="scene drone" id="drone" data-tone="ink">
   <div class="stage">
-    <canvas aria-label="A drone chirps as it comes down through fog onto a pad with four microphones" role="img"></canvas>
+    <canvas aria-label="A drone chirps as it comes down in the dark onto a pad, and each chirp lights up what it touches. The pad has four microphones" role="img"></canvas>
     <div class="steps">
       <article>
         <h2>Landing a drone by ear</h2>
@@ -163,6 +169,7 @@
       <article>
         <h2>It works when you can’t see</h2>
         <p>The drone chirps. Microphones on the pad hear each chirp at slightly different times, and those gaps say where the drone is. I simulated the signals, including how they fade and get buried in noise.</p>
+        <p class="try"><span class="by-point">Click</span><span class="by-tap">Tap</span> the dark to send a chirp of your own.</p>
       </article>
       <article>
         <h2>Centred when the gaps close</h2>
@@ -188,7 +195,7 @@
     </div>
   </div>
   <canvas aria-label="A cloud of dots settling into stripes, above a curve of the same density" role="img"></canvas>
-  <p class="note">Drawn from the solver’s own output. Dark line: Fortran. Red line: Python, on top of it.</p>
+  <p class="note">Drawn from the solver’s own output. Dark line: Fortran. Red line: Python, on top of it. <span class="try">Move across the atoms to stir them.</span></p>
 </section>
 
 <!-- 9. More builds ------------------------------------------------------ -->
@@ -234,22 +241,23 @@
 </section>
 </main>
 
-<script src="assets/js/core.js?v=2"></script>
-<script src="assets/js/view.js?v=2"></script>
-<script src="assets/js/gl.js?v=2"></script>
-<script src="assets/js/photos.js?v=2"></script>
-<script src="assets/js/challenge.js?v=2"></script>
-<script src="assets/js/weights.js?v=2"></script>
-<script src="assets/js/agents.js?v=2"></script>
-<script src="assets/js/forget.js?v=2"></script>
-<script src="assets/data/stripes.js?v=2"></script>
-<script src="assets/js/stripes.js?v=2"></script>
-<script src="assets/js/more.js?v=2"></script>
-<script src="assets/vendor/three.min.js?v=2"></script>
-<script src="assets/js/studio.js?v=2"></script>
-<script src="assets/data/engine.js?v=2"></script>
-<script src="assets/js/engine.js?v=2"></script>
-<script src="assets/js/drone.js?v=2"></script>
-<script src="assets/js/lamp.js?v=2"></script>
+<script src="assets/js/core.js?v=3"></script>
+<script src="assets/js/view.js?v=3"></script>
+<script src="assets/js/gl.js?v=3"></script>
+<script src="assets/js/challenge.js?v=3"></script>
+<script src="assets/js/weights.js?v=3"></script>
+<script src="assets/js/agents.js?v=3"></script>
+<script src="assets/js/forget.js?v=3"></script>
+<script src="assets/data/stripes.js?v=3"></script>
+<script src="assets/js/stripes.js?v=3"></script>
+<script src="assets/js/more.js?v=3"></script>
+<script src="assets/vendor/three.min.js?v=3"></script>
+<script src="assets/js/studio.js?v=3"></script>
+<script src="assets/data/engine.js?v=3"></script>
+<script src="assets/js/engine.js?v=3"></script>
+<script src="assets/data/chalk.js?v=3"></script>
+<script src="assets/js/photos.js?v=3"></script>
+<script src="assets/js/drone.js?v=3"></script>
+<script src="assets/js/lamp.js?v=3"></script>
 </body>
 </html>

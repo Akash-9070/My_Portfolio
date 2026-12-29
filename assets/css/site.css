@@ -64,10 +64,10 @@ canvas{display:block}img{max-width:100%;height:auto}
 
 /* 4 weights */
 .weights{background:var(--blue);color:#fff;padding-bottom:0}
-.weights canvas{width:calc(100% + 2*var(--gut));margin:clamp(40px,8vh,90px) calc(-1*var(--gut)) 0;height:clamp(15rem,46vh,29rem)}
-.size{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(15rem,46vh,29rem);max-width:none;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
-.weights .split{padding-bottom:clamp(90px,15vh,150px)}
-.size-n{font-size:clamp(3.4rem,8.6vw,8.4rem);font-weight:820;font-stretch:118%;letter-spacing:-.04em;line-height:.95;font-variant-numeric:tabular-nums}
+.crush{height:260vh;background:var(--blue);color:#fff}.was{position:absolute;left:var(--gut);margin:0;opacity:0;font-weight:560}
+.size{position:absolute;left:var(--gut);bottom:0;margin:0;max-width:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px;will-change:transform}
+.weights .split{padding-bottom:clamp(60px,10vh,120px)}
+.size-n{font-size:min(18vw,27vh);letter-spacing:-.045em;line-height:.86;padding-bottom:.02em;transform-origin:0 100%;white-space:nowrap;font-variant-numeric:tabular-nums}
 .size-l{font-weight:560}
 
 /* 5 agents */
@@ -91,7 +91,7 @@ canvas{display:block}img{max-width:100%;height:auto}
 
 /* 7 drone */
 .drone{height:400vh;background:var(--sky)}
-.drone .stage{background:color-mix(in srgb,#fff calc(var(--fog,0)*78%),var(--sky))}
+.drone .stage{background:color-mix(in srgb,var(--night) calc(var(--dark,0)*100%),var(--sky));color:color-mix(in srgb,#fff calc(var(--dark,0)*100%),var(--ink))}
 .drone .steps article{top:42%}
 .traces{position:absolute;left:var(--gut);bottom:clamp(20px,6vh,60px);width:min(21rem,30vw)}
 .traces canvas{width:100%;height:7.25rem}.traces figcaption{font-weight:560;margin-top:8px}
@@ -101,7 +101,7 @@ canvas{display:block}img{max-width:100%;height:auto}
 .stripes canvas,.cloud{width:calc(100% + 2*var(--gut));margin:clamp(28px,6vh,64px) calc(-1*var(--gut)) 0;height:clamp(22rem,64vh,46rem)}
 .note{margin-top:16px;font-size:.95rem;max-width:none}
 
-.cloud{position:relative}.stripes .cloud canvas{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.cloud{position:relative;touch-action:pan-y}.stripes .cloud canvas{position:absolute;inset:0;width:100%;height:100%;margin:0;pointer-events:none}.stripes .cloud canvas:first-child{top:-22%;height:122%}
 
 /* 9 list */
 .more{padding-bottom:clamp(40px,7vh,80px)}
@@ -127,6 +127,7 @@ canvas{display:block}img{max-width:100%;height:auto}
 .photos img{display:block;width:100%;height:100%;object-fit:cover}
 .photos div:nth-child(1),.photos div:nth-child(3){position:relative}.photos div:nth-child(1) img,.photos div:nth-child(3) img{position:absolute;inset:0}
 .photos div:nth-child(1) img{transform-origin:42% 34%;will-change:transform}
+.photos canvas{position:absolute;inset:0;width:100%;height:100%}
 .photos figcaption{grid-column:1/-1;font-size:.95rem}
 
 /* 11 lamp */
@@ -142,7 +143,7 @@ canvas{display:block}img{max-width:100%;height:auto}
 
 /* quick view: hides the scenes and shows one plain page */
 .quick-page{display:none}
-.quick .engine,.quick .challenge,.quick .weights,.quick .agents,.quick .forget,.quick .drone,.quick .stripes{display:none}
+.quick .engine,.quick .challenge,.quick .weights,.quick .crush,.quick .agents,.quick .forget,.quick .drone,.quick .stripes{display:none}
 .quick .quick-page{display:block}.quick-page{padding-top:clamp(84px,12vh,130px);padding-bottom:0}
 .quick-page h1{font-size:clamp(2.6rem,6.4vw,5.6rem);font-weight:820;font-stretch:118%;letter-spacing:-.04em;line-height:.95}
 .quick-page .lead{margin-top:18px;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.35;font-weight:520;max-width:34em}
@@ -163,7 +164,6 @@ canvas{display:block}img{max-width:100%;height:auto}
   .photos div:nth-child(1),.photos div:nth-child(2),.photos div:nth-child(3){grid-column:1/-1;aspect-ratio:4/3}.photos div:nth-child(2){aspect-ratio:1}.photos div{grid-column:span 6}
   .forget canvas{margin:0 auto;width:min(100%,86vh)}
   .list a{grid-template-columns:minmax(0,1fr) auto}.list a span{grid-row:2}
-  .size,.size-l{display:block}.weights .split{padding-bottom:9.5rem}
 }
 @media(max-width:480px){.bar .bar-name{display:none}.bar{justify-content:flex-end}.bar nav{gap:14px}.bar button{padding:4px 9px}}
 @media(max-width:360px){.bar{font-size:.86rem}.bar nav{gap:10px}}
@@ -207,12 +207,12 @@ canvas{display:block}img{max-width:100%;height:auto}
 /* no pinning and no motion when the visitor asks for less of it */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
-  .challenge,.agents,.drone,.engine{height:auto}
+  .challenge,.agents,.drone,.engine{height:auto}.crush{height:100svh}
   .stage{position:relative}
   .engine .stage{height:auto;padding-top:100svh}.engine .stage>canvas,.engine .giant{height:100svh}.engine-intro{top:auto;bottom:auto;transform:translateY(calc(-100% - 40px))}
   .engine .stops,.steps,.agents-copy{position:relative;inset:auto;display:grid;gap:40px;padding:48px var(--gut)}
   .engine .stops article,.steps article,.agents-copy article{position:static;opacity:1!important;visibility:visible!important;transform:none!important;width:auto;max-width:620px}
-  .wipe{position:relative;clip-path:none;visibility:visible}
+  .wipe{position:relative;clip-path:none;visibility:visible}.try{display:none}
   .challenge .stage,.agents .stage,.drone .stage{height:auto;padding-top:70svh}
   .challenge .stage>canvas,.drone .stage>canvas{height:70svh}.agents svg{height:58svh;left:var(--gut);width:calc(100% - 2*var(--gut))}
   .traces{position:relative;right:auto;margin:0 var(--gut) 40px}

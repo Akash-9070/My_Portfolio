@@ -27,12 +27,13 @@ It opens at http://localhost:8000. To try it on a phone on the same Wi-Fi, use `
 | Photos | `assets/img/` |
 | One scene | the file with its name in `assets/js/` |
 
-After changing a script or the styles, raise the `?v=2` number everywhere in `index.html` (find and replace) before you push. Otherwise returning visitors can get old files for about ten minutes.
+After changing a script or the styles, raise the `?v=3` number everywhere in `index.html` (find and replace) before you push. Otherwise returning visitors can get old files for about ten minutes.
 
 ## Where the data comes from
 
 - **Jet engine:** `assembly of kj66 engine .step` in [Turbo3D](https://github.com/Akash-9070/Turbo3D), converted to `assets/data/engine.js`
 - **Stripes:** `solution_file_im.dat` in [BTP](https://github.com/Akash-9070/BTP), saved to `assets/data/stripes.js`
+- **Chalk engine:** the chalk lines come from `assets/img/blackboard.jpg` and the outline from the same CAD model, saved to `assets/data/chalk.js`
 - **Drone delays:** worked out live from the distances in the scene
 
 Visitors who ask their device for less motion get a still version of every scene.
