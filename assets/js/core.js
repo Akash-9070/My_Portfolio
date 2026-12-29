@@ -1,7 +1,7 @@
 /* Shared scroll engine. Each scene gives a draw(p, time, seconds) function, where p runs 0 to 1
    as its section passes. Only scenes on screen are drawn. */
 const Site = (() => {
-  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const root = document.documentElement, still = root.classList.contains('still'); // set in the page head
   const scenes = [];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -10,10 +10,20 @@ const Site = (() => {
   const inOut = (p, a, b) => ease(span(p, a, b));
 
   // still: the value of p to show when motion is turned off
-  function add(id, { draw, still: s = 1, pinned = false }) {
+  function add(id, { draw, still: s = 1, pinned = false, warm = null }) {
     const el = document.getElementById(id);
-    if (el) scenes.push({ el, draw, pinned, s, p: null, drawn: '' });
+    if (el) scenes.push({ el, draw, pinned, s, warm, p: null, drawn: '' });
   }
+
+  // 3D scenes further down are built and drawn once while the visitor is reading, so nothing freezes when they arrive
+  function prepare() {
+    const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1500 }) : f => setTimeout(f, 200);
+    const next = () => { const s = scenes.find(s => s.warm !== null); if (!s) return; if (performance.now() - moved < 350 && !document.hidden) return setTimeout(next, 200); const q = s.warm; s.warm = null; if (s.p === null && s.el.offsetHeight) s.draw(q, 0, .016, s); setTimeout(() => idle(next), 120); };
+    if (!still) setTimeout(() => idle(next), 500);
+  }
+  // run something once, shortly before an element is reached
+  const near = (el, f) => { if (!window.IntersectionObserver) return f(); const o = new IntersectionObserver(e => { if (e.some(q => q.isIntersecting)) { o.disconnect(); f(); } }, { rootMargin: '200% 0px' }); o.observe(el); };
+  const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.body.append(s); });
 
   // size a canvas to its box; returns its 2D context scaled to CSS pixels
   function fit(canvas, max = 2) {
@@ -49,7 +59,7 @@ const Site = (() => {
 
   // if frames keep arriving late, 3D scenes are drawn with fewer pixels
   let late = 0, frames = 0;
-  function govern(gap) { if (gap > 200) return; late += (gap - late) * .05; if (++frames > 80 && late > 20.5 && Site.quality > .5) { Site.quality *= .84; frames = 0; late = 16; } }
+  function govern(gap) { if (gap > 600 || document.hidden) return; late += (Math.min(gap, 80) - late) * .06; if (++frames > (late > 30 ? 24 : 70) && late > 20.5 && Site.quality > .5) { Site.quality *= late > 34 ? .7 : .84; frames = 0; late = 16; } }
 
   let last = 0;
   function frame(ms) {
@@ -70,7 +80,7 @@ const Site = (() => {
     bar();
   }
   const top = document.querySelector('.bar'), toned = [...document.querySelectorAll('section[data-tone]')];
-  let lastY = scrollY;
+  let lastY = scrollY, moved = 0; addEventListener('scroll', () => { moved = performance.now(); }, { passive: true });
   function bar() {
     if (Math.abs(scrollY - lastY) > 6) { top.classList.toggle('away', scrollY > lastY && scrollY > innerHeight * .5); lastY = scrollY; }
     let tone = 'ink';
@@ -83,5 +93,5 @@ const Site = (() => {
   const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const redraw = () => scenes.forEach(s => { s.drawn = ''; s.p = null; });
   document.fonts?.ready.then(redraw);
-  return { add, fit, captions, clamp, lerp, span, ease, inOut, rng, still, redraw, pointer, quality: 1, stacked, rem, edges, frame, paused: false };
+  return { add, fit, captions, clamp, lerp, span, ease, inOut, rng, still, redraw, pointer, quality: 1, prepare, near, load, stacked, rem, edges, frame, paused: false };
 })();

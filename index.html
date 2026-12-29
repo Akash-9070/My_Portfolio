@@ -12,8 +12,15 @@
 <meta name="theme-color" content="#FFC72C">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=3">
-<script>if (location.hash === '#quick') document.documentElement.classList.add('quick');</script>
+<link rel="stylesheet" href="assets/css/site.css?v=4">
+<script>
+// before anything is painted: which view, and whether the device asks for less motion
+{
+  const c = document.documentElement.classList; let m = null; try { m = localStorage.getItem('motion'); } catch {}
+  if (location.hash === '#quick') c.add('quick');
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { c.add('asked'); if (m !== 'on' && !/[?&]motion/.test(location.search)) c.add('still'); if (m !== 'off') c.add('offer'); }
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -50,6 +57,7 @@
   <div class="stage">
     <h1 class="giant" aria-label="Akash Jangid"><span aria-hidden="true">Akash</span><span aria-hidden="true">Jangid</span></h1>
     <canvas aria-label="A 3D model of a KJ66 micro jet engine. As you scroll it pulls in the name above it, comes apart, goes back together and flies off" role="img"></canvas>
+    <picture><source media="(max-aspect-ratio:19/20)" srcset="assets/img/engine-tall.webp"><img class="poster" src="assets/img/engine-wide.webp" alt="" fetchpriority="high"></picture>
     <div class="engine-intro">
       <p class="lead">I’m an AI engineer from IIT Ropar. I post-train language models, and I like building things with moving parts.</p>
       <p>This is a KJ66 jet engine from my CAD files. <span class="by-point">Point at</span><span class="by-tap">Tap</span> it to look inside, or scroll to start it. In a hurry? <button type="button" class="link" data-view="quick">Open the quick view</button></p>
@@ -216,7 +224,7 @@
       <li><b>B.Tech, Engineering Physics</b><span>IIT Ropar</span><time>2022 to 2026</time></li>
     </ol>
     <figure class="photos" id="photos">
-      <div><img src="assets/img/blackboard.jpg" alt="Akash at a blackboard, explaining a large chalk drawing of a jet engine" loading="lazy"></div>
+      <div><img src="assets/img/blackboard.webp" alt="Akash at a blackboard, explaining a large chalk drawing of a jet engine" loading="lazy"></div>
       <div><img src="assets/img/talk.jpg" alt="Akash speaking at a lectern on stage at IIT Ropar" loading="lazy"></div>
       <div><img src="assets/img/launch.jpg" alt="A club member runs across a field to launch a model aeroplane by hand" loading="lazy"></div>
       <div><img src="assets/img/club.jpg" alt="Four club members holding up a drone they built" loading="lazy"></div>
@@ -234,6 +242,7 @@
       <p class="mail"><a href="mailto:akashjangid2420@gmail.com">akashjangid2420<wbr>@gmail.com</a></p>
       <p class="links"><a href="https://github.com/Akash-9070">GitHub</a><a href="https://www.linkedin.com/in/akash-jangid-617134279/">LinkedIn</a><a href="https://huggingface.co/akash-9070">Hugging Face</a></p>
       <p class="about">The lamp is what I’m designing next: four joints, a camera, a microphone, and a projector where the bulb would be. It will watch my desk and talk back. For now it only follows you around this page.</p>
+      <p class="stop-motion"><button type="button" class="link" data-motion="off">Turn the motion off</button></p>
     </div>
     <div class="lit" aria-hidden="true"></div>
     <canvas aria-label="A robot desk lamp with four joints that points its light where you point" role="img"></canvas>
@@ -241,23 +250,28 @@
 </section>
 </main>
 
-<script src="assets/js/core.js?v=3"></script>
-<script src="assets/js/view.js?v=3"></script>
-<script src="assets/js/gl.js?v=3"></script>
-<script src="assets/js/challenge.js?v=3"></script>
-<script src="assets/js/weights.js?v=3"></script>
-<script src="assets/js/agents.js?v=3"></script>
-<script src="assets/js/forget.js?v=3"></script>
-<script src="assets/data/stripes.js?v=3"></script>
-<script src="assets/js/stripes.js?v=3"></script>
-<script src="assets/js/more.js?v=3"></script>
-<script src="assets/vendor/three.min.js?v=3"></script>
-<script src="assets/js/studio.js?v=3"></script>
-<script src="assets/data/engine.js?v=3"></script>
-<script src="assets/js/engine.js?v=3"></script>
-<script src="assets/data/chalk.js?v=3"></script>
-<script src="assets/js/photos.js?v=3"></script>
-<script src="assets/js/drone.js?v=3"></script>
-<script src="assets/js/lamp.js?v=3"></script>
+<div class="motion" role="region" aria-label="Motion">
+  <p>Your device is set to show less motion, so this page is standing still.</p>
+  <div><button type="button" class="go" data-motion="on">Play the effects</button><button type="button" data-motion="off">Keep it still</button></div>
+</div>
+
+<script src="assets/js/core.js?v=4"></script>
+<script src="assets/js/poster.js?v=4"></script>
+<script src="assets/js/view.js?v=4"></script>
+<script src="assets/js/gl.js?v=4"></script>
+<script src="assets/js/challenge.js?v=4"></script>
+<script src="assets/js/weights.js?v=4"></script>
+<script src="assets/js/agents.js?v=4"></script>
+<script src="assets/js/forget.js?v=4"></script>
+<script src="assets/data/stripes.js?v=4"></script>
+<script src="assets/js/stripes.js?v=4"></script>
+<script src="assets/js/more.js?v=4"></script>
+<script src="assets/vendor/three.min.js?v=4"></script>
+<script src="assets/js/studio.js?v=4"></script>
+<script src="assets/data/engine.js?v=4"></script>
+<script src="assets/js/engine.js?v=4"></script>
+<script src="assets/js/photos.js?v=4"></script>
+<script src="assets/js/drone.js?v=4"></script>
+<script src="assets/js/lamp.js?v=4"></script>
 </body>
 </html>

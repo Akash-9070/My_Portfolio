@@ -27,7 +27,7 @@ It opens at http://localhost:8000. To try it on a phone on the same Wi-Fi, use `
 | Photos | `assets/img/` |
 | One scene | the file with its name in `assets/js/` |
 
-After changing a script or the styles, raise the `?v=3` number everywhere in `index.html` (find and replace) before you push. Otherwise returning visitors can get old files for about ten minutes.
+After changing a script or the styles, raise the `?v=4` number everywhere in `index.html` (find and replace) before you push. Otherwise returning visitors can get old files for about ten minutes.
 
 ## Where the data comes from
 

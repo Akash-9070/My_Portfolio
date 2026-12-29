@@ -1,7 +1,8 @@
 /* The blackboard photo starts close on the chalk engine and pulls back. Then the chalk lifts off and becomes the 3D engine from the top of the page. */
 {
   const img = document.querySelector('.photos img'), box = img.parentElement, canvas = document.createElement('canvas'), { lerp, ease, clamp } = Site; const clean = new Image(); let cloud = null, spin = 0, tip = 0, lift = 0;
-  clean.alt = ''; clean.src = 'assets/img/board-clean.webp'; clean.style.opacity = 0; // the same board with the drawing wiped off
+  clean.alt = ''; clean.style.opacity = 0; // the same board with the drawing wiped off
+  if (!Site.still) Site.near(box, () => { clean.src = 'assets/img/board-clean.webp'; Site.load('assets/data/chalk.js?v=4').catch(() => {}); });
   canvas.setAttribute('aria-hidden', 'true'); if (!Site.still) box.append(clean, canvas); const mouse = Site.pointer(box);
   function build() {
     const n = CHALK.length / 2, a = Float32Array.from(CHALK, v => v / 9999), r = new Float32Array(n), k = Site.rng(12); for (let i = 0; i < n; i++) r[i] = k();
@@ -16,7 +17,7 @@ vA=min(1.,uQ*8.)*mix(.95,.22+.78*smoothstep(-.35,.45,q.z),l);gl_Position=vec4(p.
   }
   Site.add('photos', {
     still: 1, draw(p, t, dt) {
-      const r = box.getBoundingClientRect(), vh = innerHeight, seen = Site.span((vh - r.top) / r.height, .25, 1); img.style.transform = clean.style.transform = `scale(${lerp(1.9, 1, ease(seen))})`; if (Site.still ) return;
+      const r = box.getBoundingClientRect(), vh = innerHeight, seen = Site.span((vh - r.top) / r.height, .25, 1); img.style.transform = clean.style.transform = `scale(${lerp(1.9, 1, ease(seen))})`; if (Site.still || !window.CHALK || !clean.complete) return;
       const go = seen >= .99 && r.bottom > vh * .12; lift = clamp(lift + (go ? dt / 3 : -dt / 1.4)); clean.style.opacity = clamp(lift * 3 - .35);
       cloud ??= build() || false; if (!cloud) return;
       const w = box.clientWidth, h = box.clientHeight, iw = 2600, ih = 1950, s = Math.max(w / iw, h / ih);

@@ -31,7 +31,7 @@
   beam.setAttribute('aria-hidden', 'true'); beam.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; poly.setAttribute('fill', '#FFC72C'); poly.setAttribute('fill-opacity', '.26'); beam.append(poly); canvas.before(beam);
 
   Site.add('contact', {
-    still: 1, draw(p, t, dt) {
+    still: 1, warm: 0, draw(p, t, dt) {
       if (S === null && !build()) S = false; if (!S) return;
       const { w, h } = S.size(), tall = Site.stacked(), v = L.H, mail = text.querySelector('.mail').getBoundingClientRect(), box = el.getBoundingClientRect();
       // with no pointer about, sweep slowly along the address

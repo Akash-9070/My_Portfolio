@@ -1,7 +1,7 @@
 /* The KJ66 assembly. "in" is where each part sits when assembled, "out" when pulled apart (mm along the engine's axis).
    The scroll tells one story: it inhales the name, comes apart, goes back together, lights up and flies off the page. */
-if (Studio && window.ENGINE_DATA) {
-  const el = document.getElementById('engine'), canvas = el.querySelector('canvas'), S = Studio.make(canvas, { ground: '#6E5A2A', sky: '#EEF1FA', light: 1 });
+if (Studio && window.ENGINE_DATA) (async () => {
+  const el = document.getElementById('engine'), canvas = el.querySelector('canvas'), poster = el.querySelector('.poster'), S = Studio.make(canvas, { ground: '#6E5A2A', sky: '#EEF1FA', light: 1 });
   const { inOut, lerp, clamp, ease, span } = Site, T = THREE;
   const giant = el.querySelector('.giant'), wipe = el.querySelector('.wipe'), intro = el.querySelector('.engine-intro'), stops = [...el.querySelectorAll('.stops article')];
   const PLACE = {
@@ -11,16 +11,22 @@ if (Studio && window.ENGINE_DATA) {
     housing: { in: 48, out: -222 }, vanes: { in: 96, out: -226 }, turbine: { in: 37, out: -316, spin: 1 }, ring: { in: 98, out: -276 }, cone: { in: 140, out: -268 }
   };
   if (S) {
-    const bin = Uint8Array.from(atob(ENGINE_DATA.b64), c => c.charCodeAt(0)).buffer, parts = {}, root = new T.Group(), axis = new T.Group();
-    delete ENGINE_DATA.b64;
+    const parts = {}, root = new T.Group(), axis = new T.Group();
     const alu = Studio.metal('#E6E8EC', .24), steel = Studio.metal('#C3C6CE', .34), dark = Studio.metal('#8E8A8C', .36), brass = Studio.metal('#F0A24A', .26);
     // thin sheet that has been hot: straw, violet and blue along its length
-    const heat = (from, to) => { const m = Studio.metal('#fff', .3, 1, { side: T.DoubleSide, vertexColors: true }); m.heat = [from, to]; return m; };
+    const heat = (from, to) => { const m = Studio.metal('#fff', .3, 1, { side: T.DoubleSide }); m.heat = [from, to]; return m; };
     // the outer shell is left undrawn near the pointer, on the side facing us, so the real parts inside show
     const lens = { uL: { value: [0, 1, 2, 3].map(() => new T.Vector3()) }, uN: { value: new T.Vector3() }, uA: { value: new T.Vector3() }, uT: { value: 0 } };
     const SHELL = ['cover', 'diffuser', 'plate', 'outer', 'inner', 'back', 'housing', 'ring', 'cone'];
-    const opens = m => { m.side = T.DoubleSide; m.onBeforeCompile = sh => {
+    const ramp = ['#D9D6D2', '#E3C27E', '#C98A5A', '#8E6A9E', '#6C8AC8', '#B9C4D4'].map(c => new T.Color(c));
+    const opens = (m, d, hot) => { m.side = T.DoubleSide; m.customProgramCacheKey = () => hot ? 'hot' : 'shell'; m.onBeforeCompile = sh => {
       Object.assign(sh.uniforms, lens);
+      if (hot) {
+        // z along the part, turned into a temperature, turned into a colour
+        const [a, b] = hot[0] < 0 ? [.3, .3] : hot; Object.assign(sh.uniforms, { uRamp: { value: ramp }, uHot: { value: new T.Vector4(d.lo[2], d.sz[2], a, b) } });
+        sh.vertexShader = sh.vertexShader.replace('void main() {', 'varying float vZ;\nvoid main() {\nvZ=position.z;');
+        sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'varying float vZ;uniform vec3 uRamp[6];uniform vec4 uHot;\nvoid main() {').replace('#include <color_fragment>', `float hv=clamp(mix(uHot.z,uHot.w,1.-(vZ-uHot.x)/uHot.y),0.,1.)*4.999;vec3 hc=uRamp[0];for(int i=0;i<5;i++)hc=mix(hc,uRamp[i+1],clamp(hv-float(i),0.,1.));diffuseColor.rgb*=hc;`);
+      }
       sh.fragmentShader = sh.fragmentShader.replace('void main() {', `uniform vec3 uL[4],uN,uA;uniform float uT;
 float hole(){float m=0.;for(int i=0;i<4;i++){if(uL[i].z<1.)continue;vec2 d=gl_FragCoord.xy-uL[i].xy;float a=atan(d.y,d.x),r=uL[i].z*(1.+.07*sin(a*3.+uT*1.7+float(i))+.05*sin(a*5.-uT*2.3));m+=r*r/max(1.,dot(d,d));}return m;}
 void main() {
@@ -28,17 +34,20 @@ float cut=hole(),side=dot(-vViewPosition-uA,uN);if(cut>1.&&side>-6.)discard;`).r
 if(side>-6.)gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.91,.255,.169),smoothstep(.85,.93,cut));`);
     }; return m; };
     const mats = { cover: alu, compressor: alu, diffuser: alu, plate: heat(-1, 2), outer: heat(1, 0), inner: heat(.9, 0), back: heat(1, .4), fuel: brass, shaft: steel, tunnel: alu, bearingA: steel, bearingB: steel, spacer: steel, housing: steel, vanes: dark, turbine: dark, ring: heat(.75, .1), cone: heat(.6, 0) };
-    const ramp = ['#D9D6D2', '#E3C27E', '#C98A5A', '#8E6A9E', '#6C8AC8', '#B9C4D4'].map(c => new T.Color(c)), tmp = new T.Color();
-    const temper = v => { const f = clamp(v) * (ramp.length - 1.001), i = f | 0; return tmp.copy(ramp[i]).lerp(ramp[i + 1], f - i); };
+    // unpacked in short steps, so the page keeps answering while it loads
+    let since = performance.now(); const breathe = async () => { if (performance.now() - since > 24) { await new Promise(r => setTimeout(r, 0)); since = performance.now(); } };
     for (const d of ENGINE_DATA.parts) {
-      const q = new Uint16Array(bin, d.o, d.nv * 3), pos = new Float32Array(d.nv * 3); for (let i = 0; i < pos.length; i++) pos[i] = d.lo[i % 3] + q[i] / 65535 * d.sz[i % 3];
-      const io = d.o + Math.ceil(d.nv * 6 / 4) * 4, g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3));
-      g.setIndex(new T.BufferAttribute(d.w ? new Uint32Array(bin, io, d.nt * 3) : new Uint16Array(bin, io, d.nt * 3), 1)); g.computeVertexNormals();
-      const m = SHELL.includes(d.n) ? opens(mats[d.n].clone()) : mats[d.n]; m.heat = mats[d.n].heat;
-      if (m.heat) { const col = new Float32Array(d.nv * 3); for (let i = 0; i < d.nv; i++) { const u = (pos[i * 3 + 2] - d.lo[2]) / d.sz[2]; temper(m.heat[0] < 0 ? .3 : lerp(m.heat[0], m.heat[1], 1 - u)).toArray(col, i * 3); } g.setAttribute('color', new T.BufferAttribute(col, 3)); }
+      await breathe();
+      // unpack: each number is a character, and points are stored as steps from the one before
+      const s = d.s, nv = d.nv, pos = new Float32Array(nv * 3), idx = nv > 65535 ? new Uint32Array(d.nt * 3) : new Uint16Array(d.nt * 3); let c = 0;
+      for (let k = 0; k < 3; k++) for (let i = 0, q = 0; i < nv; i++) { const z = s.charCodeAt(c++) - 35; q += (z >> 1) ^ -(z & 1); pos[i * 3 + k] = d.lo[k] + q / 8191 * d.sz[k]; }
+      for (let i = 0, top = 0; i < idx.length; i++) { const z = s.charCodeAt(c++) - 35; idx[i] = top - z; if (!z) top++; } d.s = null;
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(new T.BufferAttribute(idx, 1)); g.computeVertexNormals();
+      const m = SHELL.includes(d.n) ? opens(mats[d.n].clone(), d, mats[d.n].heat) : mats[d.n];
       const o = new T.Mesh(g, m); o.castShadow = o.receiveShadow = true; parts[d.n] = o; axis.add(o);
     }
-    root.add(axis); S.scene.add(root);
+    parts.compressor.scale.set(.95, .95, 1); // a hair smaller, so its tips never show through the cover
+    root.add(axis); S.scene.add(root); await breathe();
     // fire between the two liners
     const O = new T.Object3D(), tint = new T.Color(), rnd = Site.rng(4), GAS = 130, hot = ['#FFF3C4', '#FFE27A', '#FF8A1F', '#E8412B'].map(c => new T.Color(c));
     const gas = new T.InstancedMesh(new T.IcosahedronGeometry(1, 2), new T.MeshBasicMaterial({ toneMapped: false }), GAS), puff = Array.from({ length: GAS }, () => [rnd() * 6.283, 30 + rnd() * 12, rnd(), 3 + rnd() * 4.5, .5 + rnd() * .6]); gas.frustumCulled = false; axis.add(gas); for (let i = 0; i < GAS; i++) gas.setColorAt(i, hot[0]);
@@ -72,7 +81,10 @@ if(side>-6.)gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.91,.255,.169),smoothstep
     const mix = (a, b, q) => { if (q <= 0) return a; const o = {}; for (const k in a) o[k] = lerp(a[k], b[k], q); return o; };
     // a point on the engine's axis (mm), as a place on the page
     const seeAt = (z, w, h) => { const q = g1.set(0, 0, z).applyMatrix4(axis.matrixWorld).project(S.cam); return [(q.x + 1) * w / 2, (1 - q.y) * h / 2]; };
-    el.classList.add('ready');
+    // the section was one screen tall while loading; grow it without moving the page under a visitor who has already scrolled on
+    const after = el.nextElementSibling, was = after.getBoundingClientRect().top; document.documentElement.style.overflowAnchor = 'none';
+    el.classList.add('ready'); const grew = after.getBoundingClientRect().top - was; if (was < innerHeight * .4) scrollBy({ top: grew, behavior: 'instant' }); requestAnimationFrame(() => { document.documentElement.style.overflowAnchor = ''; });
+    const waited = poster.classList.contains('show');
     Site.add('engine', {
       pinned: true, still: .0, draw(p, t, dt) {
         const { w, h } = S.size(), tall = Site.stacked(), half = Math.tan(S.cam.fov * Math.PI / 360), key = w + 'x' + h + document.fonts.status;
@@ -90,7 +102,7 @@ if(side>-6.)gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.91,.255,.169),smoothstep
         if (tour > 0) { let g = view(STOPS[0], spots.stops[0]); for (let i = 1; i < 4; i++) g = mix(g, view(STOPS[i], spots.stops[i]), gone[i - 1]); f = mix(f, g, tour); }
         const px = Math.exp(f.k), dist = h / (2 * half * px), see = Math.max(w, h) / px;
         // on arrival the parts fly in and lock together
-        if (!Site.still) { if (born === null) born = p < .02 ? t : -9; const b = clamp((t - born) / 1.5), in1 = b < 1 ? 1 - b : 0, e = in1 * in1 * in1; if (b < 1) all.forEach((k, i) => { const o = PLACE[k]; parts[k].position.z += (o.out - o.in) * e * 1.6; parts[k].position.y -= (o.drop || 0) * e * 1.6; parts[k].rotation.z += e * (i % 2 ? 5 : -5); }); else if (b === 1 && in1 === 0) all.forEach(k => { if (!PLACE[k].spin) parts[k].rotation.z = 0; }); }
+        if (!Site.still) { if (born === null) born = p < .02 && !waited ? t : -9; const b = clamp((t - born) / 1.5), in1 = b < 1 ? 1 - b : 0, e = in1 * in1 * in1; if (b < 1) all.forEach((k, i) => { const o = PLACE[k]; parts[k].position.z += (o.out - o.in) * e * 1.6; parts[k].position.y -= (o.drop || 0) * e * 1.6; parts[k].rotation.z += e * (i % 2 ? 5 : -5); }); else if (b === 1 && in1 === 0) all.forEach(k => { if (!PLACE[k].spin) parts[k].rotation.z = 0; }); }
         // lit, it shakes; then it goes where its nose points, which is past the visitor
         const nose = g0.set(0, 0, 1).applyQuaternion(root.quaternion), far = Math.min(dist * .92 / Math.max(.2, nose.z), w / px * 1.35), jig = fire * (1 - go) * 1.3 + rush * .25;
         root.position.set(-f.x, -f.y, -f.z).addScaledVector(nose, fly * far - fire * (1 - go) * 9); root.position.x += Math.sin(t * 71) * jig; root.position.y += Math.sin(t * 83 + 1) * jig; root.visible = go < 1;
@@ -105,7 +117,8 @@ if(side>-6.)gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.91,.255,.169),smoothstep
         g1.set(0, 0, 1).applyQuaternion(root.quaternion); lens.uN.value.set(0, 0, 1).addScaledVector(g1, -g1.z).normalize(); lens.uA.value.set(0, 0, 0).applyMatrix4(axis.matrixWorld).applyMatrix4(S.cam.matrixWorldInverse); lens.uT.value = t;
         gas.visible = open < .02; if (gas.visible) { const big = 1 + Math.max(pull, fire) * .5; for (let i = 0; i < GAS; i++) { const s = puff[i], q = (t * s[4] + s[2]) % 1, r = big * s[3] * Math.sin(Math.min(1, q * 1.5) * Math.PI * .5) * (1 - q * q), a = s[0] + q * .7, c = q * 2.99, j = c | 0; O.position.set(Math.cos(a) * s[1], Math.sin(a) * s[1], 110 - q * 74); O.rotation.set(0, 0, 0); O.scale.setScalar(Math.max(.01, r)); O.updateMatrix(); gas.setMatrixAt(i, O.matrix); gas.setColorAt(i, tint.copy(hot[j]).lerp(hot[j + 1], c - j)); } gas.instanceMatrix.needsUpdate = gas.instanceColor.needsUpdate = true; }
         S.key.position.set(-dist * .25, dist * .55, dist * .6); const sc = S.key.shadow.camera, e = see * .62; sc.left = sc.bottom = -e; sc.right = sc.top = e; sc.near = 1; sc.far = dist * 2.2; sc.updateProjectionMatrix();
-        S.render();
+        S.render(); if (!poster.hidden) { poster.classList.remove('show'); if (Site.still) poster.hidden = true; else setTimeout(() => { poster.hidden = true; }, 350); }
+        const back = go > .5 ? '#fff' : ''; if ((el.back || '') !== back && !Site.still) el.style.background = el.back = back; // shows below the scene when a phone hides its address bar
         if (!Site.still) {
           // letters: the nearest goes first. Each speeds up, stretches toward the intake and shrinks into it
           const [ix, iy] = seeAt(184, w, h), order = home.map((q, i) => [Math.hypot(q[0] - ix, q[1] - iy), i]).sort((a, b) => a[0] - b[0]).map(q => q[1]);
@@ -121,6 +134,6 @@ if(side>-6.)gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.91,.255,.169),smoothstep
         }
       }
     });
-    Site.redraw();
-  }
-}
+    Site.redraw(); Site.prepare();
+  } else el.classList.add('flat');
+})(); else document.getElementById('engine').classList.add('flat'); // no 3D here: keep the picture and the words

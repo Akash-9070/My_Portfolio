@@ -9,4 +9,10 @@
   flips.forEach(b => b.addEventListener('click', () => go(b.dataset.view === 'quick')));
   set(root.classList.contains('quick'));
   let was = false; addEventListener('beforeprint', () => { was = root.classList.contains('quick'); set(true); }); addEventListener('afterprint', () => set(was));
+  // effects on or off, when the device asks for less motion
+  document.querySelectorAll('[data-motion]').forEach(b => b.addEventListener('click', () => {
+    const on = b.dataset.motion === 'on'; try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch {}
+    if (!on && root.classList.contains('still')) return root.classList.remove('offer');
+    history.scrollRestoration = 'manual'; location.replace(location.pathname + (on ? '?motion' : '')); if (!on && !location.search) location.reload();
+  }));
 }

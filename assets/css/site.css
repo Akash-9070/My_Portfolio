@@ -40,9 +40,12 @@ canvas{display:block}img{max-width:100%;height:auto}
 
 /* 1 engine */
 .engine{height:640vh;background:var(--yellow)}
+/* one screen tall until the engine is ready, so nobody scrolls through an empty page */
+.engine:not(.ready){height:100vh;height:100svh}.poster{position:absolute;z-index:1;opacity:0;transition:opacity .3s;pointer-events:none;max-width:none}.poster.show{opacity:1}
+.engine.flat{height:auto}.flat .stage{height:auto;position:relative;padding-top:100svh}.flat .stage>canvas,.flat .stops{display:none}.flat .giant{height:100svh}.flat .engine-intro{bottom:auto;transform:translateY(calc(-100% - 40px))}.flat .wipe{position:relative;clip-path:none;visibility:visible}
 .giant{position:absolute;inset:clamp(56px,8vh,84px) var(--gut) auto;font-weight:850;font-size:min(11.5vw,25vh);line-height:.9;letter-spacing:-.045em;font-stretch:125%;display:flex;gap:.2em;white-space:nowrap}
 .giant{z-index:2;pointer-events:none}.giant span{display:block}.giant i{display:inline-block;font-style:normal;will-change:transform}
-.engine .stage{touch-action:pan-y}.engine .stage>canvas{z-index:1}.engine-intro,.stops{z-index:3}.stops{position:absolute;inset:0;pointer-events:none}
+.engine .stage{touch-action:pan-y;background:var(--yellow)}.engine .stage>canvas{z-index:1}.engine-intro,.stops{z-index:3}.stops{position:absolute;inset:0;pointer-events:none}
 .engine-intro{pointer-events:none}.engine-intro button{pointer-events:auto}
 .by-tap{display:none}@media(hover:none){.by-tap{display:inline}.by-point{display:none}}
 .anchor{position:absolute;bottom:0;height:100vh;height:100svh;width:1px;pointer-events:none}
@@ -91,7 +94,7 @@ canvas{display:block}img{max-width:100%;height:auto}
 
 /* 7 drone */
 .drone{height:400vh;background:var(--sky)}
-.drone .stage{background:color-mix(in srgb,var(--night) calc(var(--dark,0)*100%),var(--sky));color:color-mix(in srgb,#fff calc(var(--dark,0)*100%),var(--ink))}
+.drone{background:color-mix(in srgb,var(--night) calc(var(--dark,0)*100%),var(--sky))}.drone .stage{color:color-mix(in srgb,#fff calc(var(--dark,0)*100%),var(--ink))}
 .drone .steps article{top:42%}
 .traces{position:absolute;left:var(--gut);bottom:clamp(20px,6vh,60px);width:min(21rem,30vw)}
 .traces canvas{width:100%;height:7.25rem}.traces figcaption{font-weight:560;margin-top:8px}
@@ -204,16 +207,27 @@ canvas{display:block}img{max-width:100%;height:auto}
   .lamp,.lamp .stage{height:max(100svh,25rem)}.lamp-text{padding-block:56px 16px}.about{margin-top:14px!important;max-width:24em}
 }
 
-/* no pinning and no motion when the visitor asks for less of it */
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
-  .challenge,.agents,.drone,.engine{height:auto}.crush{height:100svh}
-  .stage{position:relative}
-  .engine .stage{height:auto;padding-top:100svh}.engine .stage>canvas,.engine .giant{height:100svh}.engine-intro{top:auto;bottom:auto;transform:translateY(calc(-100% - 40px))}
-  .engine .stops,.steps,.agents-copy{position:relative;inset:auto;display:grid;gap:40px;padding:48px var(--gut)}
-  .engine .stops article,.steps article,.agents-copy article{position:static;opacity:1!important;visibility:visible!important;transform:none!important;width:auto;max-width:620px}
-  .wipe{position:relative;clip-path:none;visibility:visible}.try{display:none}
-  .challenge .stage,.agents .stage,.drone .stage{height:auto;padding-top:70svh}
-  .challenge .stage>canvas,.drone .stage>canvas{height:70svh}.agents svg{height:58svh;left:var(--gut);width:calc(100% - 2*var(--gut))}
-  .traces{position:relative;right:auto;margin:0 var(--gut) 40px}
-}
+/* no pinning and no motion when the visitor asks for less of it. The page head adds "still"; the bar at the bottom offers the effects anyway */
+  .still{scroll-behavior:auto}
+  .still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+  .still .challenge,.still .agents,.still .drone,.still .engine{height:auto}
+  .still .crush{height:100svh}
+  .still .stage{position:relative}
+  .still .engine .stage{height:auto;padding-top:100svh}
+  .still .engine .stage>canvas,.still .engine .giant{height:100svh}
+  .still .engine-intro{top:auto;bottom:auto;transform:translateY(calc(-100% - 40px))}
+  .still .engine .stops,.still .steps,.still .agents-copy{position:relative;inset:auto;display:grid;gap:40px;padding:48px var(--gut)}
+  .still .engine .stops article,.still .steps article,.still .agents-copy article{position:static;opacity:1!important;visibility:visible!important;transform:none!important;width:auto;max-width:620px}
+  .still .wipe{position:relative;clip-path:none;visibility:visible}
+  .still .try{display:none}
+  .still .challenge .stage,.still .agents .stage,.still .drone .stage{height:auto;padding-top:70svh}
+  .still .challenge .stage>canvas,.still .drone .stage>canvas{height:70svh}
+  .still .agents svg{height:58svh;left:var(--gut);width:calc(100% - 2*var(--gut))}
+  .still .traces{position:relative;right:auto;margin:0 var(--gut) 40px}
+
+/* offered when the device asks for less motion */
+.motion{display:none;position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:min(34rem,calc(100% - 24px));background:var(--ink);color:#fff;padding:14px 16px;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.motion p{margin:0;font-size:1rem;line-height:1.35;flex:1 1 13rem}.motion div{display:flex;gap:16px;align-items:center}
+.motion button{font:inherit;border:0;cursor:pointer;min-height:44px;background:none;color:#fff;padding:0;text-decoration:underline;text-underline-offset:.2em}.motion .go{background:var(--yellow);color:var(--ink);padding:0 16px;font-weight:680;text-decoration:none}
+.still.offer:not(.quick) .motion{display:flex}.stop-motion{display:none}.asked:not(.still) .stop-motion{display:block}
+

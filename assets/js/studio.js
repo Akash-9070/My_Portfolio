@@ -17,7 +17,8 @@ const Studio = (() => {
     })); room.add(shell);
     box(34, 1, 16, 0, 38, 8, '#fff', 9); box(2, 30, 14, -40, 8, 14, '#fff', 5); box(2, 24, 6, 40, 6, 20, '#fff', 4);
     box(60, 5, 1, 0, 10, 44, '#080912'); box(60, 4, 1, 0, -14, 40, '#080912'); box(30, 20, 1, 0, 6, -46, '#fff', 2);
-    const gen = new T.PMREMGenerator(r); scene.environment = gen.fromScene(room, .02).texture; gen.dispose();
+    const reflect = () => { const gen = new T.PMREMGenerator(r); scene.environment = gen.fromScene(room, .02).texture; gen.dispose(); }; reflect();
+    canvas.addEventListener('webglcontextrestored', () => { reflect(); Site.redraw(); }); // phones can drop a scene when memory is short
     const key = new T.DirectionalLight('#fff', 1.7); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0006; key.shadow.normalBias = .6; scene.add(key, key.target);
     let W = 0, H = 0, Q = 1, n = 0; if (!Site.still) r.shadowMap.autoUpdate = false;
     function size() {

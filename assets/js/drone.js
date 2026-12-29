@@ -42,7 +42,7 @@ if (Studio) {
   }
   const warm = new T.Color('#FFC72C'), alarm = new T.Color('#E8412B'), speaker = new T.Vector3();
   Site.add('drone', {
-    pinned: true, still: .22, draw(p, t, dt) {
+    pinned: true, still: .22, warm: .45, draw(p, t, dt) {
       if (S === null && !build()) S = false; if (!S) return;
       const { w, h } = S.size(), tall = Site.stacked(), half = Math.tan(S.cam.fov * Math.PI / 360), key = w + 'x' + h + document.fonts.status;
       if (key !== seen) {
@@ -55,7 +55,7 @@ if (Studio) {
       craft.position.set(lerp(-Math.min(30, high * .3), 0, near) + Math.sin(t * .9) * 1.6 * hover, y + Math.sin(t * 1.3) * 1.2 * hover, lerp(22, 0, near) + Math.cos(t * .7) * 1.4 * hover);
       craft.rotation.set(Math.sin(t * .8) * .03 * hover, lerp(.7, .35, down), lerp(-.12, 0, near) + Math.sin(t) * .025 * hover);
       const power = 1 - inOut(p, .95, 1); for (const q of props) q.rotation.y += dt * 38 * q.dir * (.12 + .88 * power);
-      stage.style.setProperty('--dark', dark.toFixed(3)); el.dataset.tone = dark > .5 ? 'paper' : 'ink'; sonar.uDark.value = dark; dots.material.uniforms.uPx.value = S.r.getPixelRatio() * (w < 821 ? 1.7 : 2.2);
+      el.style.setProperty('--dark', dark.toFixed(3)); el.dataset.tone = dark > .5 ? 'paper' : 'ink'; sonar.uDark.value = dark; dots.material.uniforms.uPx.value = S.r.getPixelRatio() * (w < 821 ? 1.7 : 2.2);
       // fit the pad and the whole descent into the free space
       const k = Math.min(spot.w / 150, spot.h / (high + 50)), dist = h / (2 * half * k), mid = (high + 12) / 2;
       S.cam.position.set(.169, .147, .974).multiplyScalar(dist).setY(.147 * dist + mid); S.cam.lookAt(0, mid, 0); S.cam.near = dist * .1; S.cam.far = dist * 4;
