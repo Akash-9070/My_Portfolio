@@ -40,12 +40,24 @@ const Site = (() => {
     });
   }
 
+  // where the pointer is inside an element; gone when it leaves, or a moment after a tap
+  function pointer(el) {
+    const m = { x: null, y: null }; let off;
+    const at = e => { const r = el.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top; clearTimeout(off); if (e.pointerType === 'touch') off = setTimeout(() => { m.x = m.y = null; }, 2600); };
+    el.addEventListener('pointermove', at); el.addEventListener('pointerdown', at); el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') m.x = m.y = null; }); return m;
+  }
+
+  // if frames keep arriving late, 3D scenes are drawn with fewer pixels
+  let late = 0, frames = 0;
+  function govern(gap) { if (gap > 200) return; late += (gap - late) * .05; if (++frames > 80 && late > 20.5 && Site.quality > .5) { Site.quality *= .84; frames = 0; late = 16; } }
+
   let last = 0;
   function frame(ms) {
+    if (!still) govern(ms - last);
     const dt = Math.min(.05, (ms - last) / 1000 || .016), vh = innerHeight; last = ms;
     for (const s of scenes) {
       const r = s.el.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > vh + 80) { s.p = null; continue; }
+      if (!r.height || r.bottom < -80 || r.top > vh + 80) { s.p = null; continue; }
       if (still) {
         const key = r.width + 'x' + vh + (s.ready ? 1 : 0);
         if (s.drawn !== key) { s.drawn = key; s.draw(s.s, 0, 0, s); }
@@ -71,5 +83,5 @@ const Site = (() => {
   const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const redraw = () => scenes.forEach(s => { s.drawn = ''; s.p = null; });
   document.fonts?.ready.then(redraw);
-  return { add, fit, captions, clamp, lerp, span, ease, inOut, rng, still, redraw, stacked, rem, edges, frame, paused: false };
+  return { add, fit, captions, clamp, lerp, span, ease, inOut, rng, still, redraw, pointer, quality: 1, stacked, rem, edges, frame, paused: false };
 })();

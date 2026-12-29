@@ -2,7 +2,9 @@
 
 ![The opening screen: a KJ66 jet engine on yellow](assets/img/share.jpg)
 
-A scroll-driven portfolio. It opens with a real KJ66 jet engine model that comes apart, then shows each project as its own animated scene.
+A scroll-driven portfolio. It opens with a real KJ66 jet engine model that pulls in the name above it, comes apart, goes back together and flies off the page. Each project then gets its own animated scene. Point at the engine to look inside it.
+
+In a hurry, or sending it to a recruiter? Add `#quick` to the address, or press **Quick view**, for the same work on one plain page. Printing uses that version too.
 
 ## Run it
 
@@ -19,6 +21,7 @@ It opens at http://localhost:8000. To try it on a phone on the same Wi-Fi, use `
 | To change | Edit |
 |---|---|
 | Any text or link | `index.html` |
+| The quick view | the `quick` section near the top of `index.html` |
 | The "More things I've built" list | `assets/js/more.js` |
 | Colours, type, spacing | `assets/css/site.css` (colours are at the top) |
 | Photos | `assets/img/` |

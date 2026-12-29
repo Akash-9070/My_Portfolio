@@ -19,12 +19,12 @@ const Studio = (() => {
     box(60, 5, 1, 0, 10, 44, '#080912'); box(60, 4, 1, 0, -14, 40, '#080912'); box(30, 20, 1, 0, 6, -46, '#fff', 2);
     const gen = new T.PMREMGenerator(r); scene.environment = gen.fromScene(room, .02).texture; gen.dispose();
     const key = new T.DirectionalLight('#fff', 1.7); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0006; key.shadow.normalBias = .6; scene.add(key, key.target);
-    let W = 0, H = 0;
+    let W = 0, H = 0, Q = 1, n = 0; if (!Site.still) r.shadowMap.autoUpdate = false;
     function size() {
-      const w = canvas.clientWidth, h = canvas.clientHeight; if (w !== W || h !== H) { W = w; H = h; r.setPixelRatio(Math.min(devicePixelRatio || 1, w < 821 ? 1.6 : 1.75)); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+      const w = canvas.clientWidth, h = canvas.clientHeight; if (w !== W || h !== H || Q !== Site.quality) { W = w; H = h; Q = Site.quality; const dpr = devicePixelRatio || 1; r.setPixelRatio(Math.max(Math.min(dpr, .9), Math.min(dpr, w < 821 ? 1.6 : 1.75) * Q)); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
       return { w, h };
     }
-    return { r, scene, cam, key, size, render: () => r.render(scene, cam) };
+    return { r, scene, cam, key, size, render: () => { if (n++ % 2 === 0) r.shadowMap.needsUpdate = true; r.render(scene, cam); } };
   }
   const metal = (color, rough = .3, metalness = 1, more = {}) => new T.MeshStandardMaterial({ color, roughness: rough, metalness, ...more });
   const paint = (color, rough = .5, more = {}) => metal(color, rough, 0, more);

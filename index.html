@@ -13,6 +13,7 @@
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<script>if (location.hash === '#quick') document.documentElement.classList.add('quick');</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -23,19 +24,35 @@
     <a href="#work">Work</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
+    <button type="button" class="flip" data-view="quick">Quick view</button>
   </nav>
 </header>
 
 <main id="top">
 
+<!-- Quick view: the same work on one plain page. Add #quick to the address to open it directly ------ -->
+<section class="field quick-page" id="quick" data-tone="ink">
+  <h1>Akash Jangid</h1>
+  <p class="lead">AI engineer from IIT Ropar. I post-train language models and put them into production. I’m looking for my next role in AI engineering or research.</p>
+  <h2>Selected work</h2>
+  <ul class="facts">
+    <li><b>66.59 to 73.48</b><div><h3>One-day extraction challenge</h3><p>Fine-tuned Qwen3-8B on 8,000 documents I generated, to turn long documents into exact JSON. Interfaze, Bengaluru, December 2026.</p><a href="https://huggingface.co/akash-9070/system1-v4-final" aria-label="Model: One-day extraction challenge">Model</a></div></li>
+    <li><b>16.1 to 5.7 GB</b><div><h3>Product listing model, MySellerCentral</h3><p>Fine-tuned Llama 3.1 8B with QLoRA, compressed it to 4 bits, and deployed it with vLLM on Cloud Run GPUs, with agents on top.</p><a href="https://huggingface.co/akash-9070/llama31-8b-product-copywriter-awq" aria-label="Model: Product listing model, MySellerCentral">Model</a></div></li>
+    <li><b>42% alone, 56% with a hint</b><div><h3>Agents that answer finance questions</h3><p>Correct answers on FinanceBench, against 19% for GPT-4 Turbo with a shared vector store. The hint is one line from a person. Team project.</p><a href="https://github.com/Akash-9070/AURA---Full-Stack-Solution" aria-label="Code: Agents that answer finance questions">Code</a></div></li>
+    <li><b>3 influence methods</b><div><h3>Machine unlearning, Dubai</h3><p>Implemented LESS, TracIn and TRAK to remove one class from a trained network without training it again.</p></div></li>
+    <li><b>1.1 million steps</b><div><h3>Quantum solver, B.Tech project</h3><p>Moved a Fortran solver for ultracold atoms into Python. The two never differed by more than 0.00000000001.</p><a href="https://github.com/Akash-9070/BTP" aria-label="Code: Quantum solver, B.Tech project">Code</a></div></li>
+    <li><b>4 microphones</b><div><h3>Drone landing by sound, IIT Ropar</h3><p>Simulated how a drone can find its landing pad from its own chirps.</p><a href="https://github.com/Akash-9070/EchoLand" aria-label="Code: Drone landing by sound, IIT Ropar">Code</a></div></li>
+  </ul>
+</section>
+
 <!-- 1. Jet engine ------------------------------------------------------- -->
 <section class="scene engine" id="engine" data-tone="ink">
   <div class="stage">
     <h1 class="giant" aria-label="Akash Jangid"><span aria-hidden="true">Akash</span><span aria-hidden="true">Jangid</span></h1>
-    <canvas aria-label="A 3D model of a KJ66 micro jet engine that comes apart as you scroll" role="img"></canvas>
+    <canvas aria-label="A 3D model of a KJ66 micro jet engine. As you scroll it pulls in the name above it, comes apart, goes back together and flies off" role="img"></canvas>
     <div class="engine-intro">
       <p class="lead">I’m an AI engineer from IIT Ropar. I post-train language models, and I like building things with moving parts.</p>
-      <p>This is a KJ66 jet engine from my CAD files. Scroll to take it apart.</p>
+      <p>This is a KJ66 jet engine from my CAD files. <span class="by-point">Point at</span><span class="by-tap">Tap</span> it to look inside, or scroll to start it. In a hurry? <button type="button" class="link" data-view="quick">Open the quick view</button></p>
     </div>
     <div class="stops">
       <article><h2>Intake and compressor</h2><p>An aluminium wheel pulls air in through the bell and squeezes it.</p></article>
@@ -43,16 +60,16 @@
       <article><h2>Turbine</h2><p>Hot gas spins this Inconel wheel, which turns the compressor through a steel shaft.</p></article>
       <article><h2>Exhaust</h2><p>Gas leaves around the cone and pushes the engine forward. The whole thing is 24 cm long.</p></article>
     </div>
+    <!-- the next page waits behind the engine and is uncovered as it flies off -->
+    <div class="wipe intro">
+      <p class="statement">Most of my work is on the other kind of engine. I take a small open model and train it until it does one job well, then I put it into production.</p>
+      <div class="intro-side">
+        <p>I was most recently an Associate AI Researcher at MySellerCentral. Before that I studied Engineering Physics at IIT Ropar, researched machine unlearning in Dubai, and built drones with the aeromodelling club.</p>
+        <p>I’m looking for my next role in AI engineering or research.</p>
+      </div>
+    </div>
   </div>
-</section>
-
-<!-- 2. Intro ------------------------------------------------------------ -->
-<section class="field intro" id="work" data-tone="ink">
-  <p class="statement">Most of my work is on the other kind of engine. I take a small open model and train it until it does one job well, then I put it into production.</p>
-  <div class="intro-side">
-    <p>I was most recently an Associate AI Researcher at MySellerCentral. Before that I studied Engineering Physics at IIT Ropar, researched machine unlearning in Dubai, and built drones with the aeromodelling club.</p>
-    <p>I’m looking for my next role in AI engineering or research.</p>
-  </div>
+  <span class="anchor" id="work"></span>
 </section>
 
 <!-- 3. Extraction challenge --------------------------------------------- -->
@@ -218,6 +235,8 @@
 </main>
 
 <script src="assets/js/core.js"></script>
+<script src="assets/js/view.js"></script>
+<script src="assets/js/gl.js"></script>
 <script src="assets/js/photos.js"></script>
 <script src="assets/js/challenge.js"></script>
 <script src="assets/js/weights.js"></script>

@@ -8,16 +8,19 @@
     const x = S.x[a] + (rnd() - .5) * .02, w = Math.sqrt(Math.max(.05, 1 - (x / 4.6) ** 2));
     dots.push([x, g() * .3 * w, g() * 2.9, g() * .62, rnd()]);
   }
+  const warm = new Float32Array(dots.length * 2), cold = new Float32Array(dots.length * 2), r = new Float32Array(dots.length); dots.forEach((d, i) => { cold[i * 2] = d[0]; cold[i * 2 + 1] = d[1] * 1.55; warm[i * 2] = d[2]; warm[i * 2 + 1] = d[3]; r[i] = d[4]; });
+  const wrap = document.createElement('div'), under = document.createElement('canvas'); wrap.className = 'cloud'; canvas.replaceWith(wrap); wrap.append(under, canvas); under.setAttribute('aria-hidden', 'true');
+  const cloud = Dots(under, {
+    n: dots.length, attrs: { warm: [2, warm], cold: [2, cold], r: [1, r] },
+    vert: `attribute vec2 warm,cold;attribute float r;uniform vec3 uView;uniform vec4 uP;uniform float uQ,uT,uS;
+void main(){float l=clamp(uQ*1.5-r*.5,0.,1.);l=l*l*(3.-2.*l);float k=(1.-l)*.05+.004;vec2 p=mix(warm,cold,l)+k*vec2(sin(uT*2.+r*50.),cos(uT*2.3+r*70.));p=vec2(uView.x*.5+p.x*uP.x,uP.y+p.y*uP.z);gl_Position=vec4(p.x/uView.x*2.-1.,1.-p.y/uView.y*2.,0.,1.);gl_PointSize=uS*uView.z;}`,
+    frag: 'void main(){gl_FragColor=vec4(.078,.09,.169,1.);}'
+  });
   Site.add('thesis', {
     still: 1, draw(p, t) {
-      const { c, w, h } = Site.fit(canvas, 2), q = inOut(p, .3, .52), wide = Math.min(9.4, 7.6 * Math.max(1, 900 / w * .9)), X = x => w / 2 + x / wide * w, cy = h * .34, sy = h * .30;
-      c.clearRect(0, 0, w, h); c.fillStyle = '#14172B';
-      const u = Site.rem() / 16, r = (w < 821 ? 1.7 : 2.3) * u;
-      for (const d of dots) {
-        const l = ease(clamp(q * 1.5 - d[4] * .5)), k = 1 - l, wob = t ? k * .05 : 0;
-        const x = X(d[2] * k + d[0] * l + Math.sin(t * 2 + d[4] * 50) * wob), y = cy + sy * (d[3] * k + d[1] * l * 1.55 + Math.cos(t * 2.3 + d[4] * 70) * wob);
-        c.fillRect(x - r / 2, y - r / 2, r, r);
-      }
+      const { c, w, h } = Site.fit(canvas, 2), q = inOut(p, .3, .52), wide = Math.min(9.4, 7.6 * Math.max(1, 900 / w * .9)), X = x => w / 2 + x / wide * w, u = Site.rem() / 16;
+      cloud?.draw({ uP: [w / wide, h * .34, h * .3, 0], uQ: q, uT: t, uS: (w < 821 ? 1.7 : 2.3) * u });
+      c.clearRect(0, 0, w, h);
       const base = h - 4, amp = h * .27, line = (a, to) => { c.beginPath(); for (let i = 0; i < n * to; i++) { const x = X(S.x[i]), y = base - a[i] / peak * amp; i ? c.lineTo(x, y) : c.moveTo(x, y); } };
       const f = inOut(p, .46, .58), py = inOut(p, .56, .68);
       c.lineJoin = c.lineCap = 'round';

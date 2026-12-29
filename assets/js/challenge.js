@@ -4,7 +4,7 @@
   const el = document.getElementById('challenge'), canvas = el.querySelector('canvas'), arts = [...el.querySelectorAll('article')];
   const N = 8000, { span, ease, clamp } = Site, rnd = Site.rng(11);
   const delay = Float32Array.from({ length: N }, rnd), wob = Float32Array.from({ length: N }, rnd);
-  const INK = 0, HOT = 1, COL = ['#14172B', '#E8412B'];
+  const INK = 0, HOT = 1;
   let forms = null, key = '', region;
 
   // draw something off screen, then scatter the marks over its inked pixels
@@ -54,27 +54,27 @@
   const moves = [[.13, .24], [.36, .46], [.56, .68], [.80, .90]];
   const shows = [[0, .34], [.36, .55], [.57, .78], [.80, 1]];
 
+  // the marks move in the shader: A to B by q, each with its own delay; the pointer pushes them aside
+  const vert = `attribute vec3 a,b;attribute vec2 r;uniform vec3 uView,uM;uniform vec4 uReg,uSize;uniform float uQ,uFall;varying vec3 vC;varying vec2 vH;
+void main(){float l=clamp(uQ*1.6-r.x*.6,0.,1.),e=uFall>.5?l*l:l*l*(3.-2.*l);vec2 p=mix(a.xy,b.xy,e);
+if(uFall<.5&&uQ>0.&&uQ<1.){float s=sin(l*3.14159)*46.;p+=vec2(sin(r.y*6.28+p.y*.01),cos(r.y*6.28+p.x*.01))*s;}
+p+=uReg.xy;vec2 o=p-uM.xy;float f=exp(-dot(o,o)/(uM.z*uM.z));p+=normalize(o+.001)*f*uM.z*.8;
+vec2 s=mix(uSize.xy,uSize.zw,e);float m=max(s.x,s.y);vH=s/m*.5;vC=(l<.5?a.z:b.z)>.5||f>.35?vec3(.91,.255,.169):vec3(.078,.09,.169);
+gl_Position=vec4(p.x/uView.x*2.-1.,1.-p.y/uView.y*2.,0.,1.);gl_PointSize=m*uView.z;}`;
+  const frag = 'varying vec3 vC;varying vec2 vH;void main(){vec2 d=abs(gl_PointCoord-.5);if(d.x>vH.x||d.y>vH.y)discard;gl_FragColor=vec4(vC,1.);}';
+  const both = new Float32Array(N * 2); for (let i = 0; i < N; i++) { both[i * 2] = delay[i]; both[i * 2 + 1] = wob[i]; }
+  const pack = f => { const o = new Float32Array(N * 3); for (let i = 0; i < N; i++) { o[i * 3] = f.x[i]; o[i * 3 + 1] = f.y[i]; o[i * 3 + 2] = f.c[i]; } return o; };
+  const dots = Dots(canvas, { n: N, attrs: { r: [2, both] }, vert, frag }), mouse = Site.pointer(el.querySelector('.stage')); let shown = -1, mx = -999, my = -999, push = 0;
+
   Site.add('challenge', {
-    pinned: true, still: 1, draw(p, t) {
-      const { c, w, h } = Site.fit(canvas, 2), k = w + 'x' + h + document.fonts.check('600 20px Archivo');
-      if (k !== key) { key = k; build(w, h); }
-      Site.captions(arts, shows, p);
-      c.clearRect(0, 0, w, h);
+    pinned: true, still: 1, draw(p, t, dt) {
+      const w = canvas.clientWidth, h = canvas.clientHeight, k = w + 'x' + h + document.fonts.check('600 20px Archivo');
+      if (k !== key) { key = k; build(w, h); shown = -1; }
+      Site.captions(arts, shows, p); if (!dots) return;
       let m = 0; while (m < 3 && p > moves[m][1]) m++;
-      const A = forms[m], B = forms[m + 1], q = span(p, moves[m][0], moves[m][1]), fall = m === 1;
-      const jit = 1 - Math.abs(q * 2 - 1), ox = region.x, oy = region.y, H = region.h;
-      const size = f => f.s ? [f.s, f.s] : [f.gw, f.gh], a = size(A), b = size(B);
-      for (let col = 0; col < 2; col++) {
-        c.fillStyle = COL[col];
-        for (let i = 0; i < N; i++) {
-          const l = clamp(q * 1.6 - delay[i] * .6), e = fall ? l * l : ease(l);
-          if ((l < .5 ? A.c[i] : B.c[i]) !== col) continue;
-          let x = A.x[i] + (B.x[i] - A.x[i]) * e, y = A.y[i] + (B.y[i] - A.y[i]) * e;
-          if (!fall && q > 0 && q < 1) { const s = Math.sin(l * Math.PI); x += Math.sin(wob[i] * 6.28 + y * .01) * 46 * s; y += Math.cos(wob[i] * 6.28 + x * .01) * 46 * s; }
-          const sw = a[0] + (b[0] - a[0]) * e, sh = a[1] + (b[1] - a[1]) * e;
-          c.fillRect(ox + x - sw / 2, oy + y - sh / 2, sw, sh);
-        }
-      }
+      if (m !== shown) { shown = m; dots.set('a', 3, pack(forms[m])); dots.set('b', 3, pack(forms[m + 1])); }
+      const size = f => f.s ? [f.s, f.s] : [f.gw, f.gh], on = mouse.x !== null; if (on) { if (push < .02) { mx = mouse.x; my = mouse.y; } const f = 1 - Math.exp(-dt * 16); mx += (mouse.x - mx) * f; my += (mouse.y - my) * f; } push += ((on ? 1 : 0) - push) * (1 - Math.exp(-dt * 7));
+      dots.draw({ uQ: span(p, moves[m][0], moves[m][1]), uFall: m === 1 ? 1 : 0, uReg: [region.x, region.y, 0, 0], uSize: [...size(forms[m]), ...size(forms[m + 1])], uM: [mx, my, Math.max(.01, push * Math.min(w, h) * .085)] });
     }
   });
 }

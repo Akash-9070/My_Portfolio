@@ -9,7 +9,7 @@
     ['ImgGen', 'A training pipeline for fine-tuning Stable Diffusion on your own pictures.', 2025, 'ImgGen'],
     ['KANScan', 'An experiment in finding tumours in CT scans with Kolmogorov-Arnold networks.', 2024, 'KANScan'],
     ['MedAI', 'A chatbot that answers health questions from a medical text you give it.', 2024, 'MedAI-Chatbot'],
-    ['Turbo3D', 'The jet engine from the top of this page, as CAD files you can open.', 2024, 'Turbo3D']
+    ['Turbo3D', 'The KJ66 jet engine on this site, as CAD files you can open.', 2024, 'Turbo3D']
   ];
   const list = document.getElementById('list');
   for (const [name, what, year, repo] of items) {
