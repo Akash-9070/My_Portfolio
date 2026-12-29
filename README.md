@@ -27,6 +27,8 @@ It opens at http://localhost:8000. To try it on a phone on the same Wi-Fi, use `
 | Photos | `assets/img/` |
 | One scene | the file with its name in `assets/js/` |
 
+After changing a script or the styles, raise the `?v=2` number everywhere in `index.html` (find and replace) before you push. Otherwise returning visitors can get old files for about ten minutes.
+
 ## Where the data comes from
 
 - **Jet engine:** `assembly of kj66 engine .step` in [Turbo3D](https://github.com/Akash-9070/Turbo3D), converted to `assets/data/engine.js`
